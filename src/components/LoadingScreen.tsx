@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -45,27 +45,23 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
     }
   }, [phase]);
 
-  return (
-    <AnimatePresence>
-      {phase < 6 && (
-        <motion.div
-          initial={{ opacity: 1 }}
+  return phase < 6 ? (
+    <motion.div
+      initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
           className="fixed inset-0 z-[100] bg-[#020205] overflow-hidden flex flex-col items-center justify-center"
         >
-          {/* Background */}
           <div className="absolute inset-0 z-0">
             <img
               src="/assets/cy-chip-pcb.jpeg"
               alt="PCB Background"
               loading="eager"
               fetchPriority="high"
-              className="w-full h-full object-cover opacity-[0.06] blur-sm brightness-40 filter"
+              className="w-full h-full object-cover opacity-[0.06] blur-sm brightness-40"
             />
           </div>
 
-          {/* Radial Glow */}
           <motion.div
             animate={{ scale: [1, 1.3, 1] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -80,9 +76,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             />
           </motion.div>
 
-          {/* Content Container */}
           <div className="relative z-10 flex flex-col items-center">
-            {/* Logo area */}
             <div className="relative flex justify-center items-center h-[120px] mb-8">
               {phase >= 1 && (
                 <motion.img
@@ -97,7 +91,6 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 />
               )}
 
-              {/* Scanning Line */}
               {phase >= 3 && (
                 <motion.div
                   initial={{ x: "-100%" }}
@@ -108,7 +101,6 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               )}
             </div>
 
-            {/* Tagline */}
             {phase >= 2 && (
               <motion.div
                 initial={{ opacity: 0 }}
@@ -120,7 +112,6 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               </motion.div>
             )}
 
-            {/* Loading Percentage */}
             {phase >= 4 && (
               <motion.div
                 initial={{ opacity: 0 }}
@@ -136,7 +127,6 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             )}
           </div>
 
-          {/* Pulse Ring */}
           {phase >= 5 && (
             <motion.div
               initial={{ scale: 0, opacity: 1 }}
@@ -146,7 +136,5 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             />
           )}
         </motion.div>
-      )}
-    </AnimatePresence>
-  );
+  ) : null;
 }

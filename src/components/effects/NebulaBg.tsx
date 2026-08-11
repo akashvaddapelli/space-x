@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 interface NebulaBgProps {
@@ -8,15 +8,15 @@ interface NebulaBgProps {
   intensity?: 'low' | 'medium' | 'high';
 }
 
+const opacities = {
+  low: { blue: 0.05, cyan: 0.03, purple: 0.02 },
+  medium: { blue: 0.08, cyan: 0.05, purple: 0.04 },
+  high: { blue: 0.12, cyan: 0.08, purple: 0.06 }
+};
+
 export function NebulaBg({ className = '', intensity = 'medium' }: NebulaBgProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { margin: "0px", once: false });
-
-  const opacities = {
-    low: { blue: 0.05, cyan: 0.03, purple: 0.02 },
-    medium: { blue: 0.08, cyan: 0.05, purple: 0.04 },
-    high: { blue: 0.12, cyan: 0.08, purple: 0.06 }
-  };
 
   const selectedIntensity = opacities[intensity];
 
@@ -24,7 +24,6 @@ export function NebulaBg({ className = '', intensity = 'medium' }: NebulaBgProps
     <div ref={containerRef} className={`absolute inset-0 overflow-hidden pointer-events-none bg-[#050505] ${className}`}>
       {isInView && (
         <>
-          {/* Layer 1: Massive radial gradient blob (Blue/Purple) */}
           <motion.div
             className="absolute w-[150vw] h-[150vh] -top-[25vh] -left-[25vw] rounded-full mix-blend-screen"
             style={{
@@ -46,7 +45,6 @@ export function NebulaBg({ className = '', intensity = 'medium' }: NebulaBgProps
             }}
           />
 
-          {/* Layer 2: Cyan/Teal blob moving opposite */}
           <motion.div
             className="absolute w-[120vw] h-[120vh] -bottom-[10vh] -right-[10vw] rounded-full mix-blend-screen"
             style={{
@@ -68,7 +66,6 @@ export function NebulaBg({ className = '', intensity = 'medium' }: NebulaBgProps
             }}
           />
 
-          {/* Layer 3: Subtle fog/mist */}
           <motion.div
             className="absolute inset-0 mix-blend-screen"
             style={{
@@ -93,7 +90,6 @@ export function NebulaBg({ className = '', intensity = 'medium' }: NebulaBgProps
         </>
       )}
       
-      {/* Layer 4: Faint moving clouds overlay */}
       <div 
         className="absolute inset-0 opacity-[0.02]"
         style={{

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
@@ -8,6 +8,21 @@ import dynamic from 'next/dynamic';
 const NebulaBg = dynamic(() => import('@/components/effects/NebulaBg').then((mod) => mod.NebulaBg), {
   ssr: false,
 });
+
+const FUTURE_PILLARS = [
+  {
+    title: "Neuromorphic Computing",
+    desc: "Next-generation architectures mimicking human neural pathways for ultra-low power, high-speed edge AI processing in constrained environments.",
+  },
+  {
+    title: "Quantum-Ready Systems",
+    desc: "Preparing our electronic foundations with post-quantum cryptographic modules and sensing interfaces for the next technological leap.",
+  },
+  {
+    title: "Swarm Intelligence",
+    desc: "Distributed communication and processing frameworks enabling hundreds of autonomous agents to collaborate organically without central control.",
+  }
+];
 
 function FutureVision() {
   const stars = useMemo(() => Array.from({ length: 40 }).map((_, i) => ({
@@ -22,10 +37,8 @@ function FutureVision() {
 
   return (
     <section id="future" className="relative min-h-screen bg-[#030308] overflow-hidden flex items-center justify-center py-32 px-6 lg:px-8">
-      {/* Dynamic Animated Canvas Nebula Background */}
       <NebulaBg className="z-0 opacity-40" />
 
-      {/* Background Layer 1: Rover Sunset */}
       <div className="absolute inset-0 z-0">
         <Image
           src="/assets/cy-rover-sunset.jpeg"
@@ -37,7 +50,6 @@ function FutureVision() {
         />
       </div>
 
-      {/* Background Layer 2: Chip PCB */}
       <div className="absolute right-0 bottom-0 w-[80%] md:w-[50%] h-[60%] z-0">
         <Image
           src="/assets/cy-chip-pcb.jpeg"
@@ -48,14 +60,12 @@ function FutureVision() {
         />
       </div>
 
-      {/* Glow & Vignette */}
       <div 
         className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_center,rgba(0,102,255,0.12)_0%,transparent_60%)] animate-pulse"
         style={{ animationDuration: '8s' }}
       />
       <div className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(3,3,8,0.85)_100%)] pointer-events-none" />
 
-      {/* Stars */}
       <div className="absolute inset-0 z-[2] pointer-events-none transform-gpu">
         {stars.map((star) => (
           <div
@@ -73,7 +83,6 @@ function FutureVision() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto w-full">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -92,24 +101,10 @@ function FutureVision() {
           </p>
         </motion.div>
 
-        {/* 3 Pillars */}
         <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
-          {[
-            {
-              title: "Neuromorphic Computing",
-              desc: "Next-generation architectures mimicking human neural pathways for ultra-low power, high-speed edge AI processing in constrained environments.",
-            },
-            {
-              title: "Quantum-Ready Systems",
-              desc: "Preparing our electronic foundations with post-quantum cryptographic modules and sensing interfaces for the next technological leap.",
-            },
-            {
-              title: "Swarm Intelligence",
-              desc: "Distributed communication and processing frameworks enabling hundreds of autonomous agents to collaborate organically without central control.",
-            }
-          ].map((pillar, idx) => (
+          {FUTURE_PILLARS.map((pillar, idx) => (
             <motion.div
-              key={idx}
+              key={pillar.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -137,7 +132,6 @@ function FutureVision() {
           ))}
         </div>
 
-        {/* Big CTA */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -154,4 +148,4 @@ function FutureVision() {
   );
 }
 
-export default React.memo(FutureVision);
+export default FutureVision;

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, ReactNode } from 'react';
+import { useState, ReactNode } from 'react';
 
 interface VideoBackgroundProps {
   src: string;
@@ -37,16 +37,13 @@ export function VideoBackground({
         </video>
       )}
 
-      {/* Dark Overlay */}
       <div 
         className="absolute inset-0 bg-black pointer-events-none" 
         style={{ opacity: overlayOpacity }}
       />
       
-      {/* Bottom Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent pointer-events-none" />
 
-      {/* Content */}
       <div className="relative z-10 w-full h-full flex flex-col">
         {children}
       </div>

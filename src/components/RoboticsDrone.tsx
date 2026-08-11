@@ -1,8 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
+
+const ROBOTICS_TAGS = ['High-Density Motor Control', 'Edge AI Processing', 'Terrain Adaptive Navigation', 'Modular. Rugged. Reliable.'];
+const FLOATING_CARD_ITEMS = ['Harsh Terrains', 'Extreme Temperatures', 'Mission Critical'];
 
 const ACCORDION_ITEMS = [
   {
@@ -37,11 +40,9 @@ function RoboticsDrone() {
 
   return (
     <div id="robotics" className="w-full">
-      {/* SECTION A — ROBOTICS */}
       <section className="bg-[#0a0a0a] py-24 sm:py-32 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left Content */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -59,8 +60,8 @@ function RoboticsDrone() {
               </p>
               
               <div className="mt-8 flex flex-col gap-2">
-                {['High-Density Motor Control', 'Edge AI Processing', 'Terrain Adaptive Navigation', 'Modular. Rugged. Reliable.'].map((tag, idx) => (
-                  <div key={idx} className="text-sm text-white/40 flex items-center gap-3">
+                {ROBOTICS_TAGS.map((tag) => (
+                  <div key={tag} className="text-sm text-white/40 flex items-center gap-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#0066FF]/50" />
                     {tag}
                   </div>
@@ -77,7 +78,6 @@ function RoboticsDrone() {
               </div>
             </motion.div>
 
-            {/* Right Image */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -95,7 +95,6 @@ function RoboticsDrone() {
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] to-transparent w-[30%]" />
               
-              {/* Floating Info Card */}
               <div className="hidden sm:block absolute top-8 right-8 bg-black/70 backdrop-blur-xl border border-white/10 rounded-xl p-5 w-[200px] shadow-2xl">
                 <div className="flex justify-between items-start mb-3">
                   <span className="text-xs tracking-wider text-[#0066FF] uppercase font-semibold">
@@ -108,8 +107,8 @@ function RoboticsDrone() {
                   </div>
                 </div>
                 <ul className="flex flex-col gap-2 mt-2">
-                  {['Harsh Terrains', 'Extreme Temperatures', 'Mission Critical'].map((item, idx) => (
-                    <li key={idx} className="text-sm text-white/70 flex items-center gap-2">
+                  {FLOATING_CARD_ITEMS.map((item) => (
+                    <li key={item} className="text-sm text-white/70 flex items-center gap-2">
                       <div className="w-1 h-1 rounded-full bg-white/30" />
                       {item}
                     </li>
@@ -121,9 +120,7 @@ function RoboticsDrone() {
         </div>
       </section>
 
-      {/* SECTION B — DRONE ELECTRONICS */}
       <section id="drone" className="bg-[#050505] relative pb-24">
-        {/* Full Bleed Image Header */}
         <div className="relative h-[380px] sm:h-[440px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
           <Image
             src="/assets/cy-drone-avionics.jpeg"
@@ -154,7 +151,6 @@ function RoboticsDrone() {
         </div>
 
         <div className="max-w-7xl mx-auto px-6 lg:px-8 mt-12">
-          {/* Accordion */}
           <div className="max-w-4xl mx-auto">
             {ACCORDION_ITEMS.map((item) => (
               <div
@@ -165,6 +161,7 @@ function RoboticsDrone() {
               >
                 <button
                   onClick={() => setActiveAccordion(item.id)}
+                  aria-expanded={activeAccordion === item.id}
                   className="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none"
                 >
                   <span className={`font-display text-lg ${activeAccordion === item.id ? 'text-white font-semibold' : 'text-white/70'}`}>
@@ -195,7 +192,6 @@ function RoboticsDrone() {
             ))}
           </div>
 
-          {/* Secondary Visual Banner */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -224,4 +220,4 @@ function RoboticsDrone() {
   );
 }
 
-export default React.memo(RoboticsDrone);
+export default RoboticsDrone;

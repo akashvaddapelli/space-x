@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 function Footer() {
   const stars = useMemo(() => Array.from({ length: 35 }).map(() => ({
@@ -12,7 +12,6 @@ function Footer() {
 
   return (
     <footer className="bg-[#030308] relative overflow-hidden">
-      {/* Background Layer 1: PCB */}
       <img
         src="/assets/cy-chip-pcb.jpeg"
         alt="Background"
@@ -21,7 +20,6 @@ function Footer() {
         className="absolute inset-0 w-full h-full object-cover opacity-[0.04] brightness-[0.3] saturate-[0.5] filter pointer-events-none"
       />
 
-      {/* Background Layer 2: Constellation Stars */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none transform-gpu">
         {stars.map((star, i) => (
           <div
@@ -36,7 +34,6 @@ function Footer() {
             }}
           />
         ))}
-        {/* Connecting Lines */}
         <svg
           className="absolute inset-0 w-full h-full opacity-5 transform-gpu"
           xmlns="http://www.w3.org/2000/svg"
@@ -49,7 +46,6 @@ function Footer() {
         </svg>
       </div>
 
-      {/* TOP HERO BAND */}
       <div className="relative z-10 py-24 flex flex-col items-center">
         <div className="animate-[float_6s_ease-in-out_infinite] transform-gpu">
           <img
@@ -66,7 +62,6 @@ function Footer() {
         <div className="w-24 h-[1px] bg-gradient-to-r from-[#0066FF]/30 via-[#0066FF]/30 to-transparent mx-auto mt-8" />
       </div>
 
-      {/* NAVIGATION GRID */}
       <div className="relative z-10 py-16 border-t border-white/[0.04] container mx-auto px-6 max-w-7xl">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 lg:gap-12">
           <div>
@@ -116,7 +111,6 @@ function Footer() {
         </div>
       </div>
 
-      {/* BOTTOM BAR */}
       <div className="relative z-10 py-8 border-t border-white/[0.04] container mx-auto px-6 max-w-7xl">
         <div className="flex justify-between items-center flex-wrap gap-4">
           <div className="text-xs text-white/20">
@@ -132,4 +126,4 @@ function Footer() {
   );
 }
 
-export default React.memo(Footer);
+export default Footer;

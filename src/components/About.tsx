@@ -1,13 +1,20 @@
 'use client';
-import React from 'react';
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 
+const marqueeText = "Embedded AI / PCB Design / Edge Computing / CubeSat / Flight Computers / Power ICs / Autonomous Systems / ";
+const repeatedMarqueeText = marqueeText.repeat(4);
+
+const galleryItems = [
+  { img: '/assets/cy-fixedwing-uav.jpeg', label: 'EMBEDDED AI' },
+  { img: '/assets/cy-cubesat-orbit.jpeg', label: 'SATELLITE SYSTEMS' },
+  { img: '/assets/cy-rover-terrain.jpeg', label: 'ROBOTICS' },
+  { img: '/assets/cy-drone-avionics.jpeg', label: 'DRONE AVIONICS' },
+];
+
 function About() {
-  const marqueeText = "Embedded AI / PCB Design / Edge Computing / CubeSat / Flight Computers / Power ICs / Autonomous Systems / ";
-  
   return (
     <section id="about" className="relative bg-[#0a0a0a] overflow-hidden py-24 lg:py-32 w-full">
-      {/* BACKGROUND */}
       <img 
         src="/assets/cy-chip-pcb.jpeg" 
         alt="" 
@@ -19,12 +26,9 @@ function About() {
         style={{ filter: 'brightness(0.5) saturate(1.5)' }}
       />
 
-      {/* TOP DIVIDER */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#0066FF]/20 to-transparent" />
 
-      {/* CONTENT */}
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 flex flex-col">
-        {/* HEADER */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -43,16 +47,10 @@ function About() {
           </p>
         </motion.div>
 
-        {/* GALLERY ROW */}
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { img: '/assets/cy-fixedwing-uav.jpeg', label: 'EMBEDDED AI' },
-            { img: '/assets/cy-cubesat-orbit.jpeg', label: 'SATELLITE SYSTEMS' },
-            { img: '/assets/cy-rover-terrain.jpeg', label: 'ROBOTICS' },
-            { img: '/assets/cy-drone-avionics.jpeg', label: 'DRONE AVIONICS' },
-          ].map((item, index) => (
+          {galleryItems.map((item, index) => (
             <motion.div
-              key={index}
+              key={item.label}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -76,19 +74,16 @@ function About() {
         </div>
       </div>
 
-      {/* MARQUEE ROWS */}
       <div className="relative z-10 mt-24 flex flex-col gap-4 overflow-hidden w-full">
-        {/* Row 1 */}
         <div className="flex w-[200%] animate-marquee-left will-change-transform transform-gpu">
           <div className="text-3xl lg:text-4xl font-bold font-sans text-white/[0.07] whitespace-nowrap tracking-wider">
-            {marqueeText.repeat(4)}
+            {repeatedMarqueeText}
           </div>
         </div>
         
-        {/* Row 2 */}
         <div className="flex w-[200%] animate-marquee-right will-change-transform transform-gpu">
           <div className="text-3xl lg:text-4xl font-bold font-sans text-white/[0.07] whitespace-nowrap tracking-wider">
-            {marqueeText.repeat(4)}
+            {repeatedMarqueeText}
           </div>
         </div>
       </div>
@@ -96,4 +91,4 @@ function About() {
   );
 }
 
-export default React.memo(About);
+export default About;

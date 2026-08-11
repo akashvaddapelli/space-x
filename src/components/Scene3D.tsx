@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useMemo, Suspense, useState, useEffect } from 'react';
+import { useRef, useMemo, Suspense, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
@@ -39,7 +39,7 @@ function OrbitingCubes() {
   
   const cubes = useMemo(() => {
     const items = [];
-    for (let i = 0; i < 4; i++) { // Reduced count
+    for (let i = 0; i < 4; i++) {
       const distance = 3.5 + Math.random() * 2;
       const angle = (i / 4) * Math.PI * 2;
       const speed = 0.2 + Math.random() * 0.4;
@@ -53,7 +53,7 @@ function OrbitingCubes() {
     return items;
   }, []);
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (groupRef.current) {
       const time = state.clock.getElapsedTime();
       groupRef.current.children.forEach((child, i) => {
@@ -61,8 +61,8 @@ function OrbitingCubes() {
         child.position.x = Math.cos(angle + time * speed) * distance;
         child.position.z = Math.sin(angle + time * speed) * distance;
         child.position.y = yOffset + Math.sin(time * speed * 1.5) * 0.5;
-        child.rotation.x += 0.005;
-        child.rotation.y += 0.01;
+        child.rotation.x += delta * 0.3;
+        child.rotation.y += delta * 0.6;
       });
     }
   });
@@ -72,7 +72,6 @@ function OrbitingCubes() {
       {cubes.map((_, i) => (
         <mesh key={i}>
           <boxGeometry args={[0.25, 0.25, 0.25]} />
-          {/* Changed meshPhysicalMaterial to standard meshStandardMaterial for performance */}
           <meshStandardMaterial 
             color="#00ffff"
             transparent
@@ -97,7 +96,7 @@ function TiltedRing() {
   return (
     <Float speed={1} rotationIntensity={0.2} floatIntensity={0.5}>
       <mesh ref={meshRef} rotation={[Math.PI / 3, 0, 0]}>
-        <torusGeometry args={[4.5, 0.01, 16, 48]} /> {/* Reduced segments */}
+        <torusGeometry args={[4.5, 0.01, 16, 48]} />
         <meshBasicMaterial 
           color="#00ffff" 
           wireframe={true} 
@@ -110,7 +109,7 @@ function TiltedRing() {
 }
 
 function ParticleCloud() {
-  const count = 80; // Reduced count
+  const count = 80;
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -173,7 +172,6 @@ export default function Scene3D({ className = '' }: Scene3DProps) {
 
   return (
     <div ref={containerRef} className={`absolute inset-0 pointer-events-none z-0 ${className}`}>
-      {/* We only fully render/mount canvas when in view or use frameloop='never' */}
       {isInView && (
         <Canvas
           camera={{ position: [0, 0, 8], fov: 45 }}

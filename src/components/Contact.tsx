@@ -1,12 +1,10 @@
 'use client';
 
-import React from 'react';
 import { motion } from 'framer-motion';
 
 function Contact() {
   return (
     <section id="contact" className="bg-[#0a0a0a] section-padding relative overflow-hidden">
-      {/* Faint background: Circuit/tech pattern at 0.03 opacity */}
       <div 
         className="absolute inset-0 z-0 opacity-[0.03]"
         style={{
@@ -16,7 +14,6 @@ function Contact() {
       />
 
       <div className="container-wide relative z-10 grid lg:grid-cols-2 gap-16">
-        {/* LEFT */}
         <div>
           <span className="text-[var(--electric-blue)] font-mono tracking-[0.4em] text-xs uppercase">
             CONTACT
@@ -45,7 +42,6 @@ function Contact() {
           </div>
         </div>
 
-        {/* RIGHT */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +66,7 @@ function Contact() {
               <label htmlFor="contact-message" className="block text-xs text-white/30 uppercase tracking-wider mb-2">Message</label>
               <textarea id="contact-message" className="w-full bg-transparent border-b border-white/[0.08] py-4 text-white placeholder-white/30 text-sm focus:border-[var(--electric-blue)] focus:outline-none transition-colors duration-300 resize-none h-24" placeholder="How can we help you?"></textarea>
             </div>
-            <button aria-label="Send message" type="submit" className="w-full bg-white text-[#050505] py-4 rounded-full font-semibold text-sm tracking-wider uppercase mt-8 hover:bg-[var(--electric-blue)] hover:text-white transition-all duration-500 hover:shadow-[0_0_40px_rgba(0,102,255,0.3)] transform-gpu">
+            <button type="submit" className="w-full bg-white text-[#050505] py-4 rounded-full font-semibold text-sm tracking-wider uppercase mt-8 hover:bg-[var(--electric-blue)] hover:text-white transition-all duration-500 hover:shadow-[0_0_40px_rgba(0,102,255,0.3)] transform-gpu">
               Send Message
             </button>
           </form>
@@ -80,4 +76,4 @@ function Contact() {
   );
 }
 
-export default React.memo(Contact);
+export default Contact;

@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { motion } from 'framer-motion';
 
 const technologies = [
@@ -18,23 +17,22 @@ const technologies = [
   { title: 'OTA Updates', desc: 'Secure, atomic over-the-air firmware delivery and rollback mechanisms.', icon: <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h.71l.73-1.63C8.42 6.6 10.06 5.5 12 5.5c2.48 0 4.5 2.02 4.5 4.5v.5h2.5c1.65 0 3 1.35 3 3s-1.35 3-3 3z" /> },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+};
+
 function TechnologyEcosystem() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
-  };
-
   return (
     <section id="technology" className="bg-[#050505] py-24 md:py-32 relative overflow-hidden">
-      {/* Background Grid Pattern */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -67,16 +65,14 @@ function TechnologyEcosystem() {
           viewport={{ once: true, margin: '-100px' }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5 mt-16 transform-gpu"
         >
-          {technologies.map((tech, index) => (
+          {technologies.map((tech) => (
             <motion.div
-              key={index}
+              key={tech.title}
               variants={itemVariants}
-              className="bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/[0.06] rounded-2xl p-7 relative overflow-hidden group transition-transform duration-500 hover:-translate-y-1 will-change-transform transform-gpu"
+              className="bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/[0.06] rounded-2xl p-7 relative overflow-hidden group transition-transform duration-500 hover:-translate-y-1 transform-gpu"
             >
-              {/* Colored top edge */}
               <div className="h-[2px] w-full absolute top-0 left-0 bg-gradient-to-r from-[#0066FF]/50 via-[#00F0FF]/30 to-transparent" />
 
-              {/* Icon */}
               <div className="text-[#0066FF] group-hover:text-[#00F0FF] transition-colors duration-500">
                 <svg
                   width="40"
@@ -105,4 +101,4 @@ function TechnologyEcosystem() {
   );
 }
 
-export default React.memo(TechnologyEcosystem);
+export default TechnologyEcosystem;

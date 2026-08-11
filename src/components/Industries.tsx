@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { motion } from 'framer-motion';
 
 const industries = [
@@ -42,20 +41,20 @@ const industries = [
   },
 ];
 
-const Industries = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.1 },
-    },
-  };
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15, delayChildren: 0.1 },
+  },
+};
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
-  };
+const itemVariants = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
+};
 
+function Industries() {
   return (
     <section id="industries" className="bg-[#0a0a0a] py-24 md:py-32 relative">
       <div className="container mx-auto px-6 relative z-10">
@@ -82,13 +81,12 @@ const Industries = () => {
           viewport={{ once: true, margin: '-100px' }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16 transform-gpu"
         >
-          {industries.map((ind, index) => (
+          {industries.map((ind) => (
             <motion.div
-              key={index}
+              key={ind.title}
               variants={itemVariants}
               className="rounded-2xl overflow-hidden relative group h-[360px] sm:h-[400px] md:h-[420px] cursor-pointer transform-gpu"
             >
-              {/* Background Image */}
               <div className="absolute inset-0">
                 <img
                   src={ind.image}
@@ -99,10 +97,8 @@ const Industries = () => {
                 />
               </div>
 
-              {/* Gradient Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent transition-opacity duration-700 ease-out group-hover:opacity-90" />
 
-              {/* Content */}
               <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-8 transform transition-transform duration-700 ease-out group-hover:-translate-y-2 transform-gpu">
                 <h3 className="text-2xl font-bold text-white mt-2 font-sans relative z-10">
                   {ind.title}
@@ -111,9 +107,9 @@ const Industries = () => {
                   {ind.desc}
                 </p>
                 <div className="flex flex-wrap gap-2 mt-4 relative z-10">
-                  {ind.tags.map((tag, idx) => (
+                  {ind.tags.map((tag) => (
                     <span
-                      key={idx}
+                      key={tag}
                       className="bg-white/10 backdrop-blur-sm rounded-full px-3 py-1 font-mono text-xs text-white/70"
                     >
                       {tag}
@@ -129,4 +125,4 @@ const Industries = () => {
   );
 };
 
-export default React.memo(Industries);
+export default Industries;

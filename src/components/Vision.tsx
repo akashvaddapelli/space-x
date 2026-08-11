@@ -1,5 +1,5 @@
 'use client';
-import React, { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 
@@ -16,6 +16,7 @@ const CountUp = ({ to, label, subtitle }: { to: number; label: string; subtitle:
       const end = to;
       const duration = 2000;
       const startTime = performance.now();
+      let animationFrameId: number;
 
       const animate = (currentTime: number) => {
         const elapsed = currentTime - startTime;
@@ -27,18 +28,16 @@ const CountUp = ({ to, label, subtitle }: { to: number; label: string; subtitle:
         setCount(Math.floor(start + (end - start) * easeOutQuart));
 
         if (progress < 1) {
-          requestAnimationFrame(animate);
+          animationFrameId = requestAnimationFrame(animate);
         } else {
           setCount(end);
         }
       };
       
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
+      return () => cancelAnimationFrame(animationFrameId);
     }
   }, [isInView, to]);
-
-  const isDecimal = to.toString().includes('.');
-  const displayCount = isDecimal ? count.toFixed(2) : count;
   
   return (
     <div ref={ref} className="bg-white/[0.03] border-l-2 border-[#0066FF] rounded-r-2xl p-8 backdrop-blur-sm">
@@ -52,36 +51,31 @@ const CountUp = ({ to, label, subtitle }: { to: number; label: string; subtitle:
   );
 };
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { 
+    opacity: 1,
+    transition: { staggerChildren: 0.2 }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+};
+
 function Vision() {
-  const ref = useRef(null);
-  
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
-  };
-
   return (
     <section id="vision" className="relative bg-[#050505] py-24 lg:py-32 w-full overflow-hidden">
-      {/* Circuit Grid Canvas Background */}
       <CircuitGrid className="opacity-20 z-0" />
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
         <motion.div 
-          ref={ref}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={containerVariants}
           className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center transform-gpu"
         >
-          {/* LEFT COLUMN */}
           <div className="flex flex-col">
             <motion.div variants={itemVariants} className="text-[#0066FF] font-mono text-xs tracking-[0.4em] uppercase mb-8 transform-gpu">
               OUR VISION
@@ -109,7 +103,6 @@ function Vision() {
             </motion.div>
           </div>
           
-          {/* RIGHT COLUMN */}
           <div className="flex flex-col gap-5">
             <motion.div variants={itemVariants} className="transform-gpu">
               <CountUp to={12} label="+" subtitle="Technology Verticals" />
@@ -148,4 +141,4 @@ function Vision() {
   );
 }
 
-export default React.memo(Vision);
+export default Vision;

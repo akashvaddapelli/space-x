@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 
@@ -19,7 +19,7 @@ export default function Navigation() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -44,7 +44,6 @@ export default function Navigation() {
         }`}
       >
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-          {/* LEFT: Logo area */}
           <Link href="/" className="flex items-center group">
             <span className="text-[#0066FF] text-lg mr-3 group-hover:text-[#00F0FF] transition-colors duration-300">
               ▲
@@ -54,11 +53,10 @@ export default function Navigation() {
             </span>
           </Link>
 
-          {/* CENTER: Nav links (Desktop) */}
           <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link, i) => (
+            {navLinks.map((link) => (
               <Link
-                key={i}
+                key={link.href}
                 href={link.href}
                 className="relative text-[11px] uppercase tracking-[0.25em] text-white/50 hover:text-white transition-colors duration-300 after:content-[''] after:absolute after:bottom-[-2px] after:left-0 after:w-0 after:h-[1px] after:bg-[#0066FF] hover:after:w-full after:transition-all after:duration-300"
               >
@@ -67,7 +65,6 @@ export default function Navigation() {
             ))}
           </nav>
 
-          {/* RIGHT: CTA & Mobile Hamburger */}
           <div className="flex items-center gap-6">
             <Link
               href="#contact"
@@ -76,7 +73,6 @@ export default function Navigation() {
               Contact
             </Link>
 
-            {/* Hamburger Button */}
             <button
               className="lg:hidden flex flex-col justify-center items-center w-[20px] h-[20px] relative z-[60]"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -103,7 +99,6 @@ export default function Navigation() {
         </div>
       </header>
 
-      {/* MOBILE MENU */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -116,7 +111,6 @@ export default function Navigation() {
               if (e.target === e.currentTarget) setMobileMenuOpen(false);
             }}
           >
-            {/* Background Image inside menu */}
             <img
               src="/assets/cy-chip-pcb.jpeg"
               alt="PCB Background"
@@ -138,7 +132,7 @@ export default function Navigation() {
             <nav className="flex flex-col items-center gap-8 relative z-10">
               {navLinks.map((link, i) => (
                 <motion.div
-                  key={i}
+                  key={link.href}
                   initial={{ y: 30, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: 20, opacity: 0 }}

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 interface ImageRevealProps {
@@ -19,7 +19,6 @@ export function ImageReveal({ src, alt, className = '', delay = 0 }: ImageReveal
       ref={containerRef}
       className={`relative overflow-hidden rounded-2xl ${className}`}
     >
-      {/* The Reveal Bar (Electric Blue) */}
       <motion.div
         className="absolute inset-y-0 left-0 bg-[#0066FF] z-20 w-full origin-left"
         initial={{ scaleX: 1 }}
@@ -31,7 +30,6 @@ export function ImageReveal({ src, alt, className = '', delay = 0 }: ImageReveal
         }}
       />
 
-      {/* The Image Wrapper with slow zoom */}
       <motion.div
         className="w-full h-full origin-center relative z-10"
         initial={{ scale: 1.2 }}

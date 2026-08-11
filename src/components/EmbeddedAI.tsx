@@ -1,39 +1,28 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { motion, useAnimation, useInView } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.2 },
+  },
+};
+
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
 const EmbeddedAI = () => {
-  const statsRef = useRef(null);
-  const isStatsInView = useInView(statsRef, { once: true, margin: "-100px" });
-  const statsControls = useAnimation();
-
-  useEffect(() => {
-    if (isStatsInView) {
-      statsControls.start("visible");
-    }
-  }, [isStatsInView, statsControls]);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
   return (
     <section id="embedded-ai" className="relative min-h-screen bg-[#080810] py-24 lg:py-32 overflow-hidden">
-      {/* Background Elements */}
       <div className="absolute inset-0 z-0">
         <img
           src="/assets/cy-chip-pcb.jpeg"
@@ -43,7 +32,6 @@ const EmbeddedAI = () => {
           loading="lazy"
           decoding="async"
         />
-        {/* Simplified Radial Glow - transform-gpu for optimization */}
         <div
           className="absolute inset-0 animate-pulse transform-gpu opacity-50"
           style={{
@@ -52,7 +40,6 @@ const EmbeddedAI = () => {
             animationDuration: "4s",
           }}
         />
-        {/* Faint Circuit Grid */}
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
@@ -60,13 +47,11 @@ const EmbeddedAI = () => {
             backgroundSize: "40px 40px",
           }}
         />
-        {/* Vignette */}
         <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black" />
         <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black" />
       </div>
 
       <div className="relative z-10 container mx-auto px-6">
-        {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -85,7 +70,6 @@ const EmbeddedAI = () => {
           </p>
         </motion.div>
 
-        {/* Hero Showcase Image */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -109,7 +93,6 @@ const EmbeddedAI = () => {
               loading="lazy"
               decoding="async"
             />
-            {/* Radial Vignette for Image */}
             <div
               className="absolute inset-0"
               style={{
@@ -119,7 +102,6 @@ const EmbeddedAI = () => {
             />
           </div>
 
-          {/* Floating Readout Cards */}
           <div className="hidden sm:flex absolute top-6 right-6 bg-black/80 backdrop-blur-xl border border-white/10 rounded-xl p-4 flex-col items-end shadow-2xl">
             <span className="text-[10px] text-white/40 uppercase tracking-wider mb-1">
               Inference Time
@@ -139,7 +121,6 @@ const EmbeddedAI = () => {
           </div>
         </motion.div>
 
-        {/* 2x2 Capability Cards */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -147,7 +128,6 @@ const EmbeddedAI = () => {
           viewport={{ once: true, margin: "-100px" }}
           className="mt-16 grid md:grid-cols-2 gap-6 max-w-4xl mx-auto transform-gpu"
         >
-          {/* Neural Processing */}
           <motion.div
             variants={itemVariants}
             className="bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-2xl p-8 group transition-all duration-500 hover:border-[#0066FF]/30 hover:shadow-[0_0_40px_rgba(0,102,255,0.1)] hover:-translate-y-1 transform-gpu"
@@ -177,7 +157,6 @@ const EmbeddedAI = () => {
             </p>
           </motion.div>
 
-          {/* Sensor Fusion */}
           <motion.div
             variants={itemVariants}
             className="bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-2xl p-8 group transition-all duration-500 hover:border-[#0066FF]/30 hover:shadow-[0_0_40px_rgba(0,102,255,0.1)] hover:-translate-y-1 transform-gpu"
@@ -203,7 +182,6 @@ const EmbeddedAI = () => {
             </p>
           </motion.div>
 
-          {/* On-Device Learning */}
           <motion.div
             variants={itemVariants}
             className="bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-2xl p-8 group transition-all duration-500 hover:border-[#0066FF]/30 hover:shadow-[0_0_40px_rgba(0,102,255,0.1)] hover:-translate-y-1 transform-gpu"
@@ -229,7 +207,6 @@ const EmbeddedAI = () => {
             </p>
           </motion.div>
 
-          {/* Fault Tolerance */}
           <motion.div
             variants={itemVariants}
             className="bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-2xl p-8 group transition-all duration-500 hover:border-[#0066FF]/30 hover:shadow-[0_0_40px_rgba(0,102,255,0.1)] hover:-translate-y-1 transform-gpu"
@@ -256,11 +233,10 @@ const EmbeddedAI = () => {
           </motion.div>
         </motion.div>
 
-        {/* Stats Row */}
         <motion.div
-          ref={statsRef}
-          animate={statsControls}
           initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
           variants={containerVariants}
           className="mt-16 bg-white/[0.02] border border-white/[0.05] rounded-2xl p-8 max-w-4xl mx-auto flex flex-wrap justify-between items-center gap-6 lg:gap-4 transform-gpu"
         >
@@ -289,4 +265,4 @@ const EmbeddedAI = () => {
   );
 };
 
-export default React.memo(EmbeddedAI);
+export default EmbeddedAI;
