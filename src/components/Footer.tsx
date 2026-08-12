@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { CHIP_PCB, LOGO_WORDMARK } from '@/lib/assets';
 
-function Footer() {
+export default function Footer() {
   const stars = useMemo(() => Array.from({ length: 35 }).map(() => ({
     top: Math.random() * 100 + "%",
     left: Math.random() * 100 + "%",
@@ -126,5 +126,3 @@ function Footer() {
     </footer>
   );
 }
-
-export default Footer;

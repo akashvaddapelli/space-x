@@ -38,14 +38,12 @@ export function MagneticButton({
     const centerX = left + width / 2;
     const centerY = top + height / 2;
     
-    // Check if within magnetic range (100px from center)
     const distanceX = clientX - centerX;
     const distanceY = clientY - centerY;
     const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
     
     if (distance < 100) {
       setIsHovered(true);
-      // Move button by 20% of distance to cursor
       x.set(distanceX * 0.2);
       y.set(distanceY * 0.2);
     } else {
@@ -123,7 +121,7 @@ export function MagneticButton({
 
   return (
     <div 
-      className="inline-block p-4 -m-4" // Expand hover area
+      className="inline-block p-4 -m-4"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >

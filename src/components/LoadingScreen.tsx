@@ -49,93 +49,93 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   return phase < 6 ? (
     <motion.div
       initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
-          className="fixed inset-0 z-[100] bg-[#020205] overflow-hidden flex flex-col items-center justify-center"
-        >
-          <div className="absolute inset-0 z-0">
-            <img
-              src={CHIP_PCB}
-              alt="PCB Background"
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+      className="fixed inset-0 z-[100] bg-[#020205] overflow-hidden flex flex-col items-center justify-center"
+    >
+      <div className="absolute inset-0 z-0">
+        <img
+          src={CHIP_PCB}
+          alt="PCB Background"
+          loading="eager"
+          fetchPriority="high"
+          className="w-full h-full object-cover opacity-[0.06] blur-sm brightness-40"
+        />
+      </div>
+
+      <motion.div
+        animate={{ scale: [1, 1.3, 1] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none"
+      >
+        <div
+          className="w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(0,102,255,0.15) 0%, rgba(0,0,0,0) 70%)",
+          }}
+        />
+      </motion.div>
+
+      <div className="relative z-10 flex flex-col items-center">
+        <div className="relative flex justify-center items-center h-[120px] mb-8">
+          {phase >= 1 && (
+            <motion.img
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.2 }}
+              src={LOGO_WORDMARK}
+              alt="CYMATECH"
               loading="eager"
               fetchPriority="high"
-              className="w-full h-full object-cover opacity-[0.06] blur-sm brightness-40"
-            />
-          </div>
-
-          <motion.div
-            animate={{ scale: [1, 1.3, 1] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none"
-          >
-            <div
-              className="w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] rounded-full"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(0,102,255,0.15) 0%, rgba(0,0,0,0) 70%)",
-              }}
-            />
-          </motion.div>
-
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="relative flex justify-center items-center h-[120px] mb-8">
-              {phase >= 1 && (
-                <motion.img
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 1.2 }}
-                  src={LOGO_WORDMARK}
-                  alt="CYMATECH"
-                  loading="eager"
-                  fetchPriority="high"
-                  className="w-[320px] md:w-[480px] object-contain drop-shadow-[0_0_40px_rgba(255,255,255,0.3)]"
-                />
-              )}
-
-              {phase >= 3 && (
-                <motion.div
-                  initial={{ x: "-100%" }}
-                  animate={{ x: "100%" }}
-                  transition={{ duration: 1.2, ease: "easeInOut" }}
-                  className="absolute h-[1px] w-full bg-gradient-to-r from-transparent via-[#00F0FF] to-transparent shadow-[0_0_20px_rgba(0,240,255,0.8)]"
-                />
-              )}
-            </div>
-
-            {phase >= 2 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1 }}
-                className="text-[10px] sm:text-xs tracking-[0.5em] text-white/30 uppercase font-medium text-center"
-              >
-                The Intelligence Inside Machines
-              </motion.div>
-            )}
-
-            {phase >= 4 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="mt-8 text-xs font-mono text-white/30 tracking-widest"
-                role="progressbar"
-                aria-valuenow={progress}
-                aria-valuemin={0}
-                aria-valuemax={100}
-              >
-                INITIALIZING... {progress}%
-              </motion.div>
-            )}
-          </div>
-
-          {phase >= 5 && (
-            <motion.div
-              initial={{ scale: 0, opacity: 1 }}
-              animate={{ scale: 3, opacity: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="absolute z-20 border border-[#0066FF]/50 rounded-full w-[200px] h-[200px]"
+              className="w-[320px] md:w-[480px] object-contain drop-shadow-[0_0_40px_rgba(255,255,255,0.3)]"
             />
           )}
-        </motion.div>
+
+          {phase >= 3 && (
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: "100%" }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}
+              className="absolute h-[1px] w-full bg-gradient-to-r from-transparent via-[#00F0FF] to-transparent shadow-[0_0_20px_rgba(0,240,255,0.8)]"
+            />
+          )}
+        </div>
+
+        {phase >= 2 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1 }}
+            className="text-[10px] sm:text-xs tracking-[0.5em] text-white/30 uppercase font-medium text-center"
+          >
+            The Intelligence Inside Machines
+          </motion.div>
+        )}
+
+        {phase >= 4 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="mt-8 text-xs font-mono text-white/30 tracking-widest"
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            INITIALIZING... {progress}%
+          </motion.div>
+        )}
+      </div>
+
+      {phase >= 5 && (
+        <motion.div
+          initial={{ scale: 0, opacity: 1 }}
+          animate={{ scale: 3, opacity: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="absolute z-20 border border-[#0066FF]/50 rounded-full w-[200px] h-[200px]"
+        />
+      )}
+    </motion.div>
   ) : null;
 }

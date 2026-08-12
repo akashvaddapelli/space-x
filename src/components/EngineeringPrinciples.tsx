@@ -53,7 +53,7 @@ const principles = [
   },
 ];
 
-function EngineeringPrinciples() {
+export default function EngineeringPrinciples() {
   return (
     <section id="principles" className="relative bg-transparent py-24 lg:py-32 overflow-hidden">
       <div className="absolute inset-0 z-0">
@@ -92,7 +92,7 @@ function EngineeringPrinciples() {
           viewport={{ once: true, margin: "-100px" }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-8 max-w-7xl mx-auto"
         >
-          {principles.map((principle, index) => (
+          {principles.map((principle) => (
             <motion.div
               key={principle.title}
               variants={itemVariants}
@@ -117,5 +117,3 @@ function EngineeringPrinciples() {
     </section>
   );
 }
-
-export default EngineeringPrinciples;

@@ -55,7 +55,7 @@ const itemVariants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
 };
 
-function Industries() {
+export default function Industries() {
   return (
     <section id="industries" className="bg-transparent py-24 md:py-32 relative">
       <div className="container mx-auto px-6 relative z-10">
@@ -124,6 +124,4 @@ function Industries() {
       </div>
     </section>
   );
-};
-
-export default Industries;
+}

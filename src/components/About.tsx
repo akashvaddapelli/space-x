@@ -1,5 +1,5 @@
 'use client';
-import { memo } from 'react';
+
 import { motion } from 'framer-motion';
 import { FIXED_WING_UAV, CUBESAT_ORBIT, ROVER_TERRAIN, DRONE_AVIONICS, CHIP_PCB } from '@/lib/assets';
 
@@ -9,18 +9,18 @@ const repeatedRow1 = marqueeRow1.repeat(4);
 const repeatedRow2 = marqueeRow2.repeat(4);
 
 const galleryItems = [
-  { img: FIXED_WING_UAV,  label: 'EMBEDDED AI' },
-  { img: CUBESAT_ORBIT,   label: 'SATELLITE SYSTEMS' },
-  { img: ROVER_TERRAIN,   label: 'ROBOTICS' },
-  { img: DRONE_AVIONICS,  label: 'DRONE AVIONICS' },
+  { img: FIXED_WING_UAV, label: 'EMBEDDED AI' },
+  { img: CUBESAT_ORBIT, label: 'SATELLITE SYSTEMS' },
+  { img: ROVER_TERRAIN, label: 'ROBOTICS' },
+  { img: DRONE_AVIONICS, label: 'DRONE AVIONICS' },
 ];
 
-function About() {
+export default function About() {
   return (
     <section id="about" className="relative bg-transparent overflow-hidden py-24 lg:py-32 w-full">
-      <img 
-        src={CHIP_PCB} 
-        alt="" 
+      <img
+        src={CHIP_PCB}
+        alt=""
         role="img"
         aria-label="Decorative background pattern"
         loading="lazy"
@@ -32,7 +32,7 @@ function About() {
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#0066FF]/20 to-transparent" />
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 flex flex-col">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -60,9 +60,9 @@ function About() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="relative aspect-[4/3] rounded-xl overflow-hidden group cursor-pointer transform-gpu"
             >
-              <img 
-                src={item.img} 
-                alt={item.label} 
+              <img
+                src={item.img}
+                alt={item.label}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover brightness-50 group-hover:brightness-75 group-hover:scale-105 transition-all duration-700"
@@ -77,16 +77,13 @@ function About() {
         </div>
       </div>
 
-      {/* Marquee band – white background, black text */}
       <div className="relative z-10 mt-24 w-full overflow-hidden bg-white py-5 flex flex-col gap-3 border-y border-zinc-200">
-        {/* Row 1 – scrolls left */}
         <div className="flex w-[200%] animate-marquee-left will-change-transform transform-gpu">
           <div className="text-lg lg:text-xl font-mono font-medium text-black whitespace-nowrap tracking-[0.2em] italic">
             {repeatedRow1}
           </div>
         </div>
 
-        {/* Row 2 – scrolls right */}
         <div className="flex w-[200%] animate-marquee-right will-change-transform transform-gpu">
           <div className="text-lg lg:text-xl font-mono font-medium text-zinc-700 whitespace-nowrap tracking-[0.2em] italic">
             {repeatedRow2}
@@ -96,5 +93,3 @@ function About() {
     </section>
   );
 }
-
-export default About;

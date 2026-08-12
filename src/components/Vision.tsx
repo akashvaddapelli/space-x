@@ -1,4 +1,5 @@
 'use client';
+
 import { useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
@@ -22,8 +23,6 @@ const CountUp = ({ to, label, subtitle }: { to: number; label: string; subtitle:
       const animate = (currentTime: number) => {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        
-        // Easing function
         const easeOutQuart = 1 - Math.pow(1 - progress, 4);
         
         setCount(Math.floor(start + (end - start) * easeOutQuart));
@@ -65,7 +64,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
 };
 
-function Vision() {
+export default function Vision() {
   return (
     <section id="vision" className="relative bg-transparent py-24 lg:py-32 w-full overflow-hidden">
       <CircuitGrid className="opacity-20 z-0" />
@@ -141,5 +140,3 @@ function Vision() {
     </section>
   );
 }
-
-export default Vision;

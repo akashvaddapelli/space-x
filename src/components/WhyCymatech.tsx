@@ -21,7 +21,7 @@ const differentiators = [
   },
 ];
 
-function WhyCymatech() {
+export default function WhyCymatech() {
   return (
     <section id="why" className="w-full bg-transparent py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -69,5 +69,3 @@ function WhyCymatech() {
     </section>
   );
 }
-
-export default WhyCymatech;

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
 import { VIDEO_VEHICLE, VIDEO_DRONE, VIDEO_PLANE } from '@/lib/assets';
 
 const ROBOTICS_TAGS = ['High-Density Motor Control', 'Edge AI Processing', 'Terrain Adaptive Navigation', 'Modular. Rugged. Reliable.'];
@@ -36,7 +35,7 @@ const ACCORDION_ITEMS = [
   }
 ];
 
-function RoboticsDrone() {
+export default function RoboticsDrone() {
   const [activeAccordion, setActiveAccordion] = useState<string>(ACCORDION_ITEMS[0].id);
 
   return (
@@ -232,5 +231,3 @@ function RoboticsDrone() {
     </div>
   );
 }
-
-export default RoboticsDrone;

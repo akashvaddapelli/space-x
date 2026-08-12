@@ -1,11 +1,10 @@
 'use client';
+
 import { CHIP_PCB, VIDEO_SOLAR_SYSTEM } from '@/lib/assets';
 
-function Hero() {
+export default function Hero() {
   return (
     <section id="hero" className="relative w-full h-screen overflow-hidden bg-transparent">
-
-      {/* Full-screen video background */}
       <div className="absolute inset-0 z-[1]">
         <video
           autoPlay
@@ -20,20 +19,16 @@ function Hero() {
         </video>
       </div>
 
-      {/* Gradient overlays */}
       <div className="absolute inset-0 z-[2] pointer-events-none" style={{ background: 'linear-gradient(to bottom, rgba(2,2,5,0.7) 0%, transparent 40%)' }} />
       <div className="absolute inset-0 z-[2] pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(2,2,5,1) 0%, rgba(2,2,5,0.8) 20%, transparent 60%)' }} />
       <div className="absolute inset-0 z-[2] pointer-events-none" style={{ background: 'linear-gradient(to right, rgba(2,2,5,0.6), transparent)' }} />
 
-      {/* Radial blue glow */}
       <div className="absolute inset-0 z-[3] pointer-events-none flex items-center justify-center">
         <div className="w-[800px] h-[800px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(0,102,255,0.15) 0%, transparent 60%)' }} />
       </div>
 
-      {/* Hero content */}
       <div className="relative z-10 h-full container-wide lg:px-10 flex flex-col justify-center items-center lg:items-start text-center lg:text-left">
         <div className="flex flex-col items-center lg:items-start max-w-3xl">
-
           <div className="mb-8">
             <div className="text-[10px] tracking-[0.5em] text-white/40 uppercase font-mono">
               RESEARCH / ENGINEER / MANUFACTURE / INTEGRATE
@@ -87,17 +82,12 @@ function Hero() {
               <span className="text-[10px] tracking-[0.3em] text-white/30 uppercase px-3 py-1.5 rounded-full border border-white/5 bg-white/[0.02]">GROUND</span>
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* Static scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center justify-center opacity-40 z-20">
         <div className="w-[1px] h-16 bg-gradient-to-b from-white/80 to-transparent" />
       </div>
-
     </section>
   );
 }
-
-export default Hero;

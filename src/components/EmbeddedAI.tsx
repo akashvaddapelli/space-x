@@ -1,15 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { CHIP_PCB } from "@/lib/assets";
-
-const Starfield = dynamic(
-  () => import("@/components/effects/Starfield").then((mod) => mod.Starfield),
-  { ssr: false }
-);
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -28,29 +21,12 @@ const itemVariants = {
   },
 };
 
-const EmbeddedAI = () => {
-  // Same star system as SatelliteSystems
-  const stars = useMemo(
-    () =>
-      Array.from({ length: 60 }).map((_, i) => ({
-        id: i,
-        top: `${Math.random() * 100}%`,
-        left: `${Math.random() * 100}%`,
-        width: `${1 + Math.random() * 1.5}px`,
-        height: `${1 + Math.random() * 1.5}px`,
-        opacity: 0.1 + Math.random() * 0.4,
-        animationDuration: `${2 + Math.random() * 4}s`,
-        animationDelay: `${Math.random() * 2}s`,
-      })),
-    []
-  );
-
+export default function EmbeddedAI() {
   return (
     <section
       id="embedded-ai"
       className="relative min-h-screen overflow-hidden bg-transparent py-20 sm:py-28 lg:py-32"
     >
-      {/* Background image — CHIP_PCB at same opacity/filter as Satellite's milkyway */}
       <div className="absolute inset-0 z-0">
         <Image
           src={CHIP_PCB}
@@ -62,11 +38,9 @@ const EmbeddedAI = () => {
         />
       </div>
 
-      {/* Vignette overlay */}
       <div className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(2,3,8,0.7)_100%)] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Heading — same layout as Satellite */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -85,7 +59,6 @@ const EmbeddedAI = () => {
           </p>
         </motion.div>
 
-        {/* Full-width image — identical structure to SatelliteSystems */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -102,11 +75,9 @@ const EmbeddedAI = () => {
               className="object-cover transition-transform duration-[20s] hover:scale-105 transform-gpu"
               style={{ filter: "brightness(0.85) saturate(1.1)" }}
             />
-            {/* Edge fades — same color as Satellite (#020308) */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#020308] via-transparent to-[#020308] pointer-events-none" />
             <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#020308] to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#020308] to-transparent pointer-events-none" />
-            {/* Blue center glow */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
@@ -117,7 +88,6 @@ const EmbeddedAI = () => {
           </div>
         </motion.div>
 
-        {/* Feature cards */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -192,7 +162,6 @@ const EmbeddedAI = () => {
           </motion.div>
         </motion.div>
 
-        {/* Stats bar */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -223,6 +192,4 @@ const EmbeddedAI = () => {
       </div>
     </section>
   );
-};
-
-export default EmbeddedAI;
+}

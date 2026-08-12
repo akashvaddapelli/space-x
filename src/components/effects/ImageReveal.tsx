@@ -38,7 +38,7 @@ export function ImageReveal({ src, alt, className = '', delay = 0 }: ImageReveal
           scale: {
             duration: 10,
             ease: "linear",
-            delay: delay + 0.5 // start zoom slightly after reveal starts
+            delay: delay + 0.5
           }
         }}
       >

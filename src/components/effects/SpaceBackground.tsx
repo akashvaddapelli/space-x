@@ -19,10 +19,8 @@ export function SpaceBackground() {
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#020308]">
-      {/* Dynamic Starfield canvas with moving & shooting stars */}
       <Starfield density={400} speed={0.6} className="z-[1] opacity-90" />
 
-      {/* Pulsing Star Dots Layer */}
       <div className="absolute inset-0 z-[2] pointer-events-none">
         {stars.map((star) => (
           <div
@@ -42,7 +40,6 @@ export function SpaceBackground() {
         ))}
       </div>
 
-      {/* Subtle Ambient Vignette Overlay */}
       <div className="absolute inset-0 z-[3] bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(2,3,8,0.5)_100%)] pointer-events-none" />
     </div>
   );

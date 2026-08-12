@@ -28,14 +28,13 @@ function validate(form: FormState): FormErrors {
   return errors;
 }
 
-function Contact() {
+export default function Contact() {
   const [form, setForm] = useState<FormState>({ name: '', email: '', org: '', message: '' });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
-    // Clear error on change
     setErrors(prev => ({ ...prev, [e.target.name]: undefined }));
   };
 
@@ -48,9 +47,7 @@ function Contact() {
     }
     setStatus('loading');
     try {
-      // Send to mailto as fallback (replace with your API endpoint if available)
-      await new Promise(res => setTimeout(res, 1200)); // Simulated network delay
-      // Open mailto as actual send mechanism
+      await new Promise(res => setTimeout(res, 1200));
       const subject = encodeURIComponent(`Inquiry from ${form.name}${form.org ? ` — ${form.org}` : ''}`);
       const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\nOrganization: ${form.org || 'N/A'}\n\n${form.message}`);
       window.open(`mailto:engineering@cymatech.in?subject=${subject}&body=${body}`, '_blank');
@@ -72,7 +69,6 @@ function Contact() {
         }}
       />
 
-      {/* Toast notification */}
       <AnimatePresence>
         {status === 'success' && (
           <motion.div
@@ -149,7 +145,6 @@ function Contact() {
           className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-3xl p-6 sm:p-8 lg:p-10 transform-gpu"
         >
           <form className="space-y-6" onSubmit={handleSubmit} noValidate>
-            {/* Name */}
             <div>
               <label htmlFor="contact-name" className="block text-xs text-white/30 uppercase tracking-wider mb-2">Name *</label>
               <input
@@ -164,7 +159,6 @@ function Contact() {
               {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
             </div>
 
-            {/* Email */}
             <div>
               <label htmlFor="contact-email" className="block text-xs text-white/30 uppercase tracking-wider mb-2">Email *</label>
               <input
@@ -179,7 +173,6 @@ function Contact() {
               {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
             </div>
 
-            {/* Organization */}
             <div>
               <label htmlFor="contact-org" className="block text-xs text-white/30 uppercase tracking-wider mb-2">Organization</label>
               <input
@@ -193,7 +186,6 @@ function Contact() {
               />
             </div>
 
-            {/* Message */}
             <div>
               <label htmlFor="contact-message" className="block text-xs text-white/30 uppercase tracking-wider mb-2">Message *</label>
               <textarea
@@ -225,5 +217,3 @@ function Contact() {
     </section>
   );
 }
-
-export default Contact;

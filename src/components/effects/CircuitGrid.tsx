@@ -61,7 +61,6 @@ class Pulse {
     const x = this.currentNode.x + (this.nextNode.x - this.currentNode.x) * this.progress;
     const y = this.currentNode.y + (this.nextNode.y - this.currentNode.y) * this.progress;
 
-    // Optimized pseudo-glow without expensive shadowBlur calculations
     ctx.fillStyle = 'rgba(0, 240, 255, 0.3)';
     ctx.beginPath();
     ctx.arc(x, y, 6, 0, Math.PI * 2);
@@ -90,7 +89,6 @@ export function CircuitGrid({ className = '' }: CircuitGridProps) {
     return () => observer.disconnect();
   }, []);
 
-  // Pre-compute the grid network outside the animation loop
   const nodes = useMemo(() => {
     if (typeof window === 'undefined') return [];
     
@@ -129,7 +127,7 @@ export function CircuitGrid({ className = '' }: CircuitGridProps) {
     });
     
     return nList;
-  }, []); // Recompute only on mount (could add resize dependency if needed, but keeping original init flow)
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -148,7 +146,7 @@ export function CircuitGrid({ className = '' }: CircuitGridProps) {
       canvas.width = width;
       canvas.height = height;
     };
-    handleResize(); // ensure correct dims initially
+    handleResize();
     window.addEventListener('resize', handleResize);
 
     const pulses: Pulse[] = Array.from({ length: 5 }, () => new Pulse(nodes));
@@ -156,7 +154,6 @@ export function CircuitGrid({ className = '' }: CircuitGridProps) {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Draw node dots
       nodes.forEach(node => {
         if (Math.random() > 0.8) {
           ctx.fillStyle = 'rgba(0, 240, 255, 0.08)';
@@ -166,7 +163,6 @@ export function CircuitGrid({ className = '' }: CircuitGridProps) {
         }
       });
 
-      // Batched stroke for node connection lines
       ctx.strokeStyle = 'rgba(0, 240, 255, 0.05)';
       ctx.lineWidth = 1;
       ctx.beginPath();

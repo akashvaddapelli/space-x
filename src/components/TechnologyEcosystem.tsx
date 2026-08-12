@@ -30,7 +30,7 @@ const itemVariants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 };
 
-function TechnologyEcosystem() {
+export default function TechnologyEcosystem() {
   return (
     <section id="technology" className="bg-transparent py-24 md:py-32 relative overflow-hidden">
       <div
@@ -100,5 +100,3 @@ function TechnologyEcosystem() {
     </section>
   );
 }
-
-export default TechnologyEcosystem;

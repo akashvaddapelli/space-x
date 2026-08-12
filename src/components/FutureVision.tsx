@@ -25,7 +25,7 @@ const FUTURE_PILLARS = [
   }
 ];
 
-function FutureVision() {
+export default function FutureVision() {
   const stars = useMemo(() => Array.from({ length: 40 }).map((_, i) => ({
     id: i,
     top: `${Math.random() * 100}%`,
@@ -61,7 +61,7 @@ function FutureVision() {
         />
       </div>
 
-      <div 
+      <div
         className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_center,rgba(0,102,255,0.12)_0%,transparent_60%)] animate-pulse"
         style={{ animationDuration: '8s' }}
       />
@@ -151,5 +151,3 @@ function FutureVision() {
     </section>
   );
 }
-
-export default FutureVision;

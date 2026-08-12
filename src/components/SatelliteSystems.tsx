@@ -1,12 +1,8 @@
 'use client';
 
-import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
 import { CUBESAT_MILKYWAY, CUBESAT_ORBIT } from '@/lib/assets';
-
-const Starfield = dynamic(() => import('@/components/effects/Starfield').then(mod => mod.Starfield), { ssr: false });
 
 const FEATURE_CARDS = [
   {
@@ -33,18 +29,7 @@ const STATS_DATA = [
   { num: "6U Ready", label: "Platform Scale" },
 ];
 
-const SatelliteSystems = () => {
-  const stars = useMemo(() => Array.from({ length: 60 }).map((_, i) => ({
-    id: i,
-    top: `${Math.random() * 100}%`,
-    left: `${Math.random() * 100}%`,
-    width: `${1 + Math.random() * 1.5}px`,
-    height: `${1 + Math.random() * 1.5}px`,
-    opacity: 0.1 + Math.random() * 0.4,
-    animationDuration: `${2 + Math.random() * 4}s`,
-    animationDelay: `${Math.random() * 2}s`,
-  })), []);
-
+export default function SatelliteSystems() {
   return (
     <section id="satellite" className="relative min-h-screen overflow-hidden bg-transparent py-20 sm:py-28 lg:py-32">
       <div className="absolute inset-0 z-0">
@@ -78,7 +63,6 @@ const SatelliteSystems = () => {
           </p>
         </motion.div>
 
-        {/* Full-width orbit image */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -95,11 +79,9 @@ const SatelliteSystems = () => {
               className="object-cover transition-transform duration-[20s] hover:scale-105 transform-gpu"
               style={{ filter: 'brightness(0.85) saturate(1.1)' }}
             />
-            {/* Edge fades */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#020308] via-transparent to-[#020308] pointer-events-none" />
             <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#020308] to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#020308] to-transparent pointer-events-none" />
-            {/* Blue center glow */}
             <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at center, rgba(0,102,255,0.1) 0%, transparent 60%)' }} />
           </div>
         </motion.div>
@@ -157,6 +139,4 @@ const SatelliteSystems = () => {
       </div>
     </section>
   );
-};
-
-export default SatelliteSystems;
+}

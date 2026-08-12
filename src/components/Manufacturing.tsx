@@ -47,7 +47,7 @@ const capabilities = [
   },
 ];
 
-function Manufacturing() {
+export default function Manufacturing() {
   return (
     <section id="manufacturing" className="relative bg-transparent py-24 lg:py-32 overflow-hidden">
       <div className="absolute inset-0 z-0">
@@ -127,6 +127,4 @@ function Manufacturing() {
       </div>
     </section>
   );
-};
-
-export default Manufacturing;
+}
