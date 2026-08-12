@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { WAVE_DARK } from '@/lib/assets';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -54,10 +55,10 @@ const principles = [
 
 function EngineeringPrinciples() {
   return (
-    <section id="principles" className="relative bg-[#050505] py-24 lg:py-32 overflow-hidden">
+    <section id="principles" className="relative bg-transparent py-24 lg:py-32 overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img
-          src="/assets/cy-wave-dark.jpeg"
+          src={WAVE_DARK}
           alt="CYMATECH Energy Wave"
           loading="lazy"
           decoding="async"

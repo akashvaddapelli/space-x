@@ -1,22 +1,25 @@
 'use client';
 import { memo } from 'react';
 import { motion } from 'framer-motion';
+import { FIXED_WING_UAV, CUBESAT_ORBIT, ROVER_TERRAIN, DRONE_AVIONICS, CHIP_PCB } from '@/lib/assets';
 
-const marqueeText = "Embedded AI / PCB Design / Edge Computing / CubeSat / Flight Computers / Power ICs / Autonomous Systems / ";
-const repeatedMarqueeText = marqueeText.repeat(4);
+const marqueeRow1 = "CYMATECH · Embedded AI · CubeSat Systems · Drone Avionics · Autonomous Robotics · PCB Design · Edge Computing · Flight Computers · ";
+const marqueeRow2 = "Rad-Hardened Electronics · Power ICs · Satellite Telemetry · Motor Control · Sensor Fusion · Space Grade Hardware · LiDAR Systems · ";
+const repeatedRow1 = marqueeRow1.repeat(4);
+const repeatedRow2 = marqueeRow2.repeat(4);
 
 const galleryItems = [
-  { img: '/assets/cy-fixedwing-uav.jpeg', label: 'EMBEDDED AI' },
-  { img: '/assets/cy-cubesat-orbit.jpeg', label: 'SATELLITE SYSTEMS' },
-  { img: '/assets/cy-rover-terrain.jpeg', label: 'ROBOTICS' },
-  { img: '/assets/cy-drone-avionics.jpeg', label: 'DRONE AVIONICS' },
+  { img: FIXED_WING_UAV,  label: 'EMBEDDED AI' },
+  { img: CUBESAT_ORBIT,   label: 'SATELLITE SYSTEMS' },
+  { img: ROVER_TERRAIN,   label: 'ROBOTICS' },
+  { img: DRONE_AVIONICS,  label: 'DRONE AVIONICS' },
 ];
 
 function About() {
   return (
-    <section id="about" className="relative bg-[#0a0a0a] overflow-hidden py-24 lg:py-32 w-full">
+    <section id="about" className="relative bg-transparent overflow-hidden py-24 lg:py-32 w-full">
       <img 
-        src="/assets/cy-chip-pcb.jpeg" 
+        src={CHIP_PCB} 
         alt="" 
         role="img"
         aria-label="Decorative background pattern"
@@ -74,16 +77,19 @@ function About() {
         </div>
       </div>
 
-      <div className="relative z-10 mt-24 flex flex-col gap-4 overflow-hidden w-full">
+      {/* Marquee band – white background, black text */}
+      <div className="relative z-10 mt-24 w-full overflow-hidden bg-white py-5 flex flex-col gap-3 border-y border-zinc-200">
+        {/* Row 1 – scrolls left */}
         <div className="flex w-[200%] animate-marquee-left will-change-transform transform-gpu">
-          <div className="text-3xl lg:text-4xl font-bold font-sans text-white/[0.07] whitespace-nowrap tracking-wider">
-            {repeatedMarqueeText}
+          <div className="text-lg lg:text-xl font-mono font-medium text-black whitespace-nowrap tracking-[0.2em] italic">
+            {repeatedRow1}
           </div>
         </div>
-        
+
+        {/* Row 2 – scrolls right */}
         <div className="flex w-[200%] animate-marquee-right will-change-transform transform-gpu">
-          <div className="text-3xl lg:text-4xl font-bold font-sans text-white/[0.07] whitespace-nowrap tracking-wider">
-            {repeatedMarqueeText}
+          <div className="text-lg lg:text-xl font-mono font-medium text-zinc-700 whitespace-nowrap tracking-[0.2em] italic">
+            {repeatedRow2}
           </div>
         </div>
       </div>

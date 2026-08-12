@@ -1,42 +1,43 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { CUBESAT_ORBIT, CUBESAT_MILKYWAY, DRONE_AVIONICS, ROVER_TERRAIN, DIAMOND_FRAME, FIXED_WING_UAV } from '@/lib/assets';
 
 const industries = [
   {
     title: 'Aerospace',
     desc: 'Avionics, flight control systems, and high-reliability embedded hardware for commercial and defense applications.',
-    image: '/assets/cy-cubesat-orbit.jpeg',
+    image: CUBESAT_ORBIT,
     tags: ['DO-254', 'ARINC 429', 'MIL-STD-1553'],
   },
   {
     title: 'Space Tech',
     desc: 'Radiation-hardened electronics, satellite telemetry, and autonomous orbital positioning systems.',
-    image: '/assets/cy-cubesat-milkyway.jpeg',
+    image: CUBESAT_MILKYWAY,
     tags: ['Rad-Hard', 'Telemetry', 'CubeSat'],
   },
   {
     title: 'Autonomous',
     desc: 'Sensor fusion, LiDAR processing, and low-latency decision engines for autonomous vehicles and UAVs.',
-    image: '/assets/cy-drone-avionics.jpeg',
+    image: DRONE_AVIONICS,
     tags: ['Sensor Fusion', 'LiDAR', 'SLAM'],
   },
   {
     title: 'Robotics',
     desc: 'Real-time motor control, kinematic processing, and machine vision for industrial and medical robotics.',
-    image: '/assets/cy-rover-terrain.jpeg',
+    image: ROVER_TERRAIN,
     tags: ['FOC', 'Kinematics', 'Machine Vision'],
   },
   {
     title: 'Energy',
     desc: 'Smart grid infrastructure, high-power management, and renewable energy conversion controllers.',
-    image: '/assets/cy-diamond-frame.jpeg',
+    image: DIAMOND_FRAME,
     tags: ['Smart Grid', 'Inverters', 'SCADA'],
   },
   {
     title: 'Research',
     desc: 'Custom instrumentation, high-speed data acquisition, and precision measurement tools for scientific advancement.',
-    image: '/assets/cy-fixedwing-uav.jpeg',
+    image: FIXED_WING_UAV,
     tags: ['DAQ', 'Instrumentation', 'CERN'],
   },
 ];
@@ -56,7 +57,7 @@ const itemVariants = {
 
 function Industries() {
   return (
-    <section id="industries" className="bg-[#0a0a0a] py-24 md:py-32 relative">
+    <section id="industries" className="bg-transparent py-24 md:py-32 relative">
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: -20 }}

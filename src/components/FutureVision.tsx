@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
+import { ROVER_SUNSET, CHIP_PCB } from '@/lib/assets';
 
 const NebulaBg = dynamic(() => import('@/components/effects/NebulaBg').then((mod) => mod.NebulaBg), {
   ssr: false,
@@ -36,12 +37,12 @@ function FutureVision() {
   })), []);
 
   return (
-    <section id="future" className="relative min-h-screen bg-[#030308] overflow-hidden flex items-center justify-center py-32 px-6 lg:px-8">
+    <section id="future" className="relative min-h-screen bg-transparent overflow-hidden flex items-center justify-center py-32 px-6 lg:px-8">
       <NebulaBg className="z-0 opacity-40" />
 
       <div className="absolute inset-0 z-0">
         <Image
-          src="/assets/cy-rover-sunset.jpeg"
+          src={ROVER_SUNSET}
           alt="Future Landscape"
           fill
           sizes="100vw"
@@ -52,7 +53,7 @@ function FutureVision() {
 
       <div className="absolute right-0 bottom-0 w-[80%] md:w-[50%] h-[60%] z-0">
         <Image
-          src="/assets/cy-chip-pcb.jpeg"
+          src={CHIP_PCB}
           alt="PCB overlay"
           fill
           sizes="(max-width: 768px) 80vw, 50vw"
@@ -139,7 +140,10 @@ function FutureVision() {
           transition={{ duration: 0.5, delay: 0.8 }}
           className="mt-20 flex justify-center transform-gpu"
         >
-          <button className="bg-white text-[#050505] font-semibold tracking-wider px-10 sm:px-16 py-4 sm:py-5 rounded-full text-sm uppercase hover:bg-[#0066FF] hover:text-white hover:shadow-[0_0_60px_rgba(0,102,255,0.4)] transition-all duration-500">
+          <button
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            className="bg-white text-[#050505] font-semibold tracking-wider px-10 sm:px-16 py-4 sm:py-5 rounded-full text-sm uppercase hover:bg-[#0066FF] hover:text-white hover:shadow-[0_0_60px_rgba(0,102,255,0.4)] transition-all duration-500"
+          >
             Partner With Us
           </button>
         </motion.div>

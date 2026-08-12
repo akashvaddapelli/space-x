@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: #050505;
+    --background: #020308;
     --foreground: #ffffff;
     --electric-blue: #0070f3;
     --electric-cyan: #00f2fe;
@@ -35,7 +35,7 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #050505;
+    background: #020308;
   }
   ::-webkit-scrollbar-thumb {
     background: #222222;

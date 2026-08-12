@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
+import { VIDEO_VEHICLE, VIDEO_DRONE, VIDEO_PLANE } from '@/lib/assets';
 
 const ROBOTICS_TAGS = ['High-Density Motor Control', 'Edge AI Processing', 'Terrain Adaptive Navigation', 'Modular. Rugged. Reliable.'];
 const FLOATING_CARD_ITEMS = ['Harsh Terrains', 'Extreme Temperatures', 'Mission Critical'];
@@ -40,7 +41,7 @@ function RoboticsDrone() {
 
   return (
     <div id="robotics" className="w-full">
-      <section className="bg-[#0a0a0a] py-24 sm:py-32 relative overflow-hidden">
+      <section className="bg-transparent py-24 sm:py-32 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -69,10 +70,16 @@ function RoboticsDrone() {
               </div>
 
               <div className="mt-10 flex flex-wrap gap-4">
-                <button className="bg-[#0066FF] text-white px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-[#0055DD] transition-colors">
+                <button
+                  onClick={() => document.getElementById('technology')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="bg-[#0066FF] text-white px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-[#0055DD] transition-colors"
+                >
                   Explore Robotics
                 </button>
-                <button className="bg-transparent border border-white/20 text-white px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-white/5 transition-colors">
+                <button
+                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="bg-transparent border border-white/20 text-white px-8 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-white/5 transition-colors"
+                >
                   View Specifications
                 </button>
               </div>
@@ -85,14 +92,16 @@ function RoboticsDrone() {
               transition={{ duration: 0.8 }}
               className="relative w-full min-h-[500px] rounded-2xl overflow-hidden transform-gpu"
             >
-              <Image
-                src="/assets/cy-rover-sunset.jpeg"
-                alt="Rover at sunset terrain"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="absolute inset-0 object-cover"
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="absolute inset-0 w-full h-full object-cover"
                 style={{ filter: 'brightness(0.75) saturate(1.1)' }}
-              />
+              >
+                <source src={VIDEO_VEHICLE} type="video/mp4" />
+              </video>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] to-transparent w-[30%]" />
               
               <div className="hidden sm:block absolute top-8 right-8 bg-black/70 backdrop-blur-xl border border-white/10 rounded-xl p-5 w-[200px] shadow-2xl">
@@ -120,16 +129,18 @@ function RoboticsDrone() {
         </div>
       </section>
 
-      <section id="drone" className="bg-[#050505] relative pb-24">
+      <section id="drone" className="bg-transparent relative pb-24">
         <div className="relative h-[380px] sm:h-[440px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
-          <Image
-            src="/assets/cy-drone-avionics.jpeg"
-            alt="Drone Avionics"
-            fill
-            sizes="100vw"
-            className="absolute inset-0 object-cover"
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover"
             style={{ filter: 'brightness(0.65) saturate(1.2)' }}
-          />
+          >
+            <source src={VIDEO_DRONE} type="video/mp4" />
+          </video>
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent h-[60%] top-[40%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-transparent to-transparent h-[50%]" />
           
@@ -144,7 +155,7 @@ function RoboticsDrone() {
                 DRONE ELECTRONICS
               </span>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white drop-shadow-lg leading-tight">
-                Intelligent. Autonomous. Reliable.
+                Intelligent Autonomous Reliable
               </h2>
             </motion.div>
           </div>
@@ -199,14 +210,16 @@ function RoboticsDrone() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="mt-16 w-full h-[220px] sm:h-[260px] md:h-[300px] relative rounded-2xl overflow-hidden group transform-gpu"
           >
-            <Image
-              src="/assets/cy-fixedwing-uav.jpeg"
-              alt="UAV Systems"
-              fill
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              className="object-cover transition-transform duration-[15s] group-hover:scale-105 transform-gpu"
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-[15s] group-hover:scale-105 transform-gpu"
               style={{ filter: 'brightness(0.6)' }}
-            />
+            >
+              <source src={VIDEO_PLANE} type="video/mp4" />
+            </video>
             <div className="absolute inset-0 bg-black/20" />
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="text-xs tracking-[0.4em] text-white/50 uppercase font-mono px-6 py-2 border border-white/10 rounded-full backdrop-blur-md bg-black/30">

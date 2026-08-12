@@ -23,7 +23,7 @@ const differentiators = [
 
 function WhyCymatech() {
   return (
-    <section id="why" className="w-full bg-[#0a0a0a] py-24 md:py-32">
+    <section id="why" className="w-full bg-transparent py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.span 

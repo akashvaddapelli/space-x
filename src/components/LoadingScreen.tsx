@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import { CHIP_PCB, LOGO_WORDMARK } from '@/lib/assets';
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -54,7 +55,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         >
           <div className="absolute inset-0 z-0">
             <img
-              src="/assets/cy-chip-pcb.jpeg"
+              src={CHIP_PCB}
               alt="PCB Background"
               loading="eager"
               fetchPriority="high"
@@ -83,7 +84,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 1.2 }}
-                  src="/assets/cy-logo-wordmark.jpeg"
+                  src={LOGO_WORDMARK}
                   alt="CYMATECH"
                   loading="eager"
                   fetchPriority="high"

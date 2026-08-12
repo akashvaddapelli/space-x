@@ -32,7 +32,7 @@ const itemVariants = {
 
 function TechnologyEcosystem() {
   return (
-    <section id="technology" className="bg-[#050505] py-24 md:py-32 relative overflow-hidden">
+    <section id="technology" className="bg-transparent py-24 md:py-32 relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{

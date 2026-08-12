@@ -2,6 +2,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
+import { DIAMOND_FRAME, WAVE_DARK } from '@/lib/assets';
 
 const CircuitGrid = dynamic(() => import('@/components/effects/CircuitGrid').then(mod => mod.CircuitGrid), { ssr: false });
 
@@ -66,7 +67,7 @@ const itemVariants = {
 
 function Vision() {
   return (
-    <section id="vision" className="relative bg-[#050505] py-24 lg:py-32 w-full overflow-hidden">
+    <section id="vision" className="relative bg-transparent py-24 lg:py-32 w-full overflow-hidden">
       <CircuitGrid className="opacity-20 z-0" />
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
         <motion.div 
@@ -91,7 +92,7 @@ function Vision() {
             
             <motion.div variants={itemVariants} className="mt-12 relative rounded-2xl overflow-hidden w-full h-[260px] sm:h-[320px] lg:h-[400px] transform-gpu">
               <img 
-                src="/assets/cy-diamond-frame.jpeg" 
+                src={DIAMOND_FRAME} 
                 alt="CYMATECH Vision" 
                 loading="lazy"
                 decoding="async"
@@ -123,7 +124,7 @@ function Vision() {
 
             <motion.div variants={itemVariants} className="mt-8 lg:mt-6 relative rounded-2xl overflow-hidden h-[200px] w-full flex items-center justify-center transform-gpu">
               <img 
-                src="/assets/cy-wave-dark.jpeg" 
+                src={WAVE_DARK} 
                 alt="Abstract decorative wave representing technology verticals" 
                 loading="lazy"
                 decoding="async"

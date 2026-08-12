@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CHIP_PCB, VIDEO_HERO } from '@/lib/assets';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -48,10 +49,10 @@ const capabilities = [
 
 function Manufacturing() {
   return (
-    <section id="manufacturing" className="relative bg-[#050505] py-24 lg:py-32 overflow-hidden">
+    <section id="manufacturing" className="relative bg-transparent py-24 lg:py-32 overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img
-          src="/assets/cy-chip-pcb.jpeg"
+          src={CHIP_PCB}
           alt="PCB Background"
           className="w-full h-full object-cover opacity-[0.05]"
           loading="lazy"
@@ -80,14 +81,16 @@ function Manufacturing() {
             </p>
 
             <div className="relative rounded-2xl mt-4 overflow-hidden h-[300px] group shadow-2xl">
-              <img
-                src="/assets/cy-hero-poster.jpeg"
-                alt="CYMATECH Domains"
-                className="w-full h-full object-cover object-bottom transition-transform duration-[10s] ease-out group-hover:scale-105 transform-gpu"
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover transition-transform duration-[10s] ease-out group-hover:scale-105 transform-gpu"
                 style={{ filter: "brightness(0.55) saturate(1.1)" }}
-                loading="lazy"
-                decoding="async"
-              />
+              >
+                <source src={VIDEO_HERO} type="video/mp4" />
+              </video>
               <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80" />
               <div className="absolute bottom-6 left-0 w-full text-center z-10">
                 <span className="text-xs tracking-widest text-white/50 uppercase font-mono">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from "react";
+import { CHIP_PCB, LOGO_WORDMARK } from '@/lib/assets';
 
 function Footer() {
   const stars = useMemo(() => Array.from({ length: 35 }).map(() => ({
@@ -11,9 +12,9 @@ function Footer() {
   })), []);
 
   return (
-    <footer className="bg-[#030308] relative overflow-hidden">
+    <footer className="bg-transparent relative overflow-hidden">
       <img
-        src="/assets/cy-chip-pcb.jpeg"
+        src={CHIP_PCB}
         alt="Background"
         loading="lazy"
         decoding="async"
@@ -49,7 +50,7 @@ function Footer() {
       <div className="relative z-10 py-24 flex flex-col items-center">
         <div className="animate-[float_6s_ease-in-out_infinite] transform-gpu">
           <img
-            src="/assets/cy-logo-wordmark.jpeg"
+            src={LOGO_WORDMARK}
             alt="CYMATECH Logo"
             loading="lazy"
             decoding="async"

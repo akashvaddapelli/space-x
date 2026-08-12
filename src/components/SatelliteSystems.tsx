@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
+import { CUBESAT_MILKYWAY, CUBESAT_ORBIT } from '@/lib/assets';
 
 const Starfield = dynamic(() => import('@/components/effects/Starfield').then(mod => mod.Starfield), { ssr: false });
 
@@ -45,10 +46,10 @@ const SatelliteSystems = () => {
   })), []);
 
   return (
-    <section id="satellite" className="relative min-h-screen overflow-hidden bg-[#020308] py-20 sm:py-28 lg:py-32">
+    <section id="satellite" className="relative min-h-screen overflow-hidden bg-transparent py-20 sm:py-28 lg:py-32">
       <div className="absolute inset-0 z-0">
         <Image
-          src="/assets/cy-cubesat-milkyway.jpeg"
+          src={CUBESAT_MILKYWAY}
           alt="Milky Way Background"
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
@@ -56,27 +57,7 @@ const SatelliteSystems = () => {
           style={{ filter: 'brightness(0.6) saturate(0.8)' }}
         />
       </div>
-      <div className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(2,3,8,0.9)_100%)] pointer-events-none" />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#020308] to-transparent pointer-events-none h-[20%] top-[80%]" />
-      
-      <Starfield density={300} speed={0.4} className="z-[2] opacity-70" />
-      <div className="absolute inset-0 z-[2] pointer-events-none">
-        {stars.map((star) => (
-          <div
-            key={star.id}
-            className="absolute bg-white rounded-full animate-pulse"
-            style={{
-              top: star.top,
-              left: star.left,
-              width: star.width,
-              height: star.height,
-              opacity: star.opacity,
-              animationDuration: star.animationDuration,
-              animationDelay: star.animationDelay,
-            }}
-          />
-        ))}
-      </div>
+      <div className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(2,3,8,0.7)_100%)] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
@@ -97,23 +78,29 @@ const SatelliteSystems = () => {
           </p>
         </motion.div>
 
+        {/* Full-width orbit image */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="mt-12 max-w-4xl mx-auto relative transform-gpu"
+          className="mt-12 relative transform-gpu overflow-hidden"
         >
-          <div className="rounded-3xl overflow-hidden border border-white/[0.06] shadow-[0_40px_100px_-20px_rgba(0,102,255,0.3)] relative aspect-[16/9]">
+          <div className="relative w-full h-[300px] sm:h-[440px] lg:h-[560px]">
             <Image
-              src="/assets/cy-cubesat-orbit.jpeg"
+              src={CUBESAT_ORBIT}
               alt="CubeSat in Orbit"
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-              className="object-cover transition-transform duration-[20s] hover:scale-110 transform-gpu"
+              sizes="100vw"
+              className="object-cover transition-transform duration-[20s] hover:scale-105 transform-gpu"
               style={{ filter: 'brightness(0.85) saturate(1.1)' }}
             />
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#020308] to-transparent pointer-events-none" />
+            {/* Edge fades */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#020308] via-transparent to-[#020308] pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#020308] to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#020308] to-transparent pointer-events-none" />
+            {/* Blue center glow */}
+            <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at center, rgba(0,102,255,0.1) 0%, transparent 60%)' }} />
           </div>
         </motion.div>
 

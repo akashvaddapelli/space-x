@@ -18,6 +18,7 @@ import WhyCymatech from '@/components/WhyCymatech';
 import FutureVision from '@/components/FutureVision';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import { SpaceBackground } from '@/components/effects/SpaceBackground';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -34,7 +35,9 @@ export default function Home() {
         initial={{ opacity: 0 }}
         animate={{ opacity: isLoading ? 0 : 1 }}
         transition={{ duration: 0.8, delay: 0.2 }}
+        className="relative bg-[#020308]"
       >
+        <SpaceBackground />
         <Navigation />
         <Hero />
         <Vision />
